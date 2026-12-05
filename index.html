@@ -1,56 +1,18 @@
-<style>
-  body {
-    font-family: sans-serif;
-    text-align: center;
-    padding-top: 80px;
-    background-color: #f5f7fb;
-    transition: background-color 0.3s ease;
-  }
-  #result {
-    font-size: 2rem;
-    font-weight: bold;
-    margin: 24px 0;
-  }
-  #count {
-    font-size: 1rem;
-    color: #555;
-    margin-bottom: 16px;
-  }
-  button {
-    font-size: 1.1rem;
-    padding: 12px 24px;
-    cursor: pointer;
-  }
-</style>
-
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今日のおみくじ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
 <body>
   <h1>今日のおみくじ</h1>
   <p id="result">ボタンを押してね</p>
   <p id="count">引いた回数：0回</p>
   <button id="draw-btn">おみくじを引く</button>
+  <button id="reset-btn">リセット</button>
 
-  <script>
-    const omikujiList = [
-      { label: "大吉 🎉", bgColor: "#fff3cd" },
-      { label: "中吉 😊", bgColor: "#d1e7dd" },
-      { label: "小吉 🙂", bgColor: "#cff4fc" },
-      { label: "末吉 🌱", bgColor: "#e2e3e5" },
-      { label: "凶 ⚡", bgColor: "#f8d7da" }
-    ];
-
-    let count = 0;
-    const btn = document.getElementById("draw-btn");
-    const resultText = document.getElementById("result");
-    const countText = document.getElementById("count");
-
-    btn.addEventListener("click", () => {
-      const randomIndex = Math.floor(Math.random() * omikujiList.length);
-      const picked = omikujiList[randomIndex];
-
-      count += 1;
-      resultText.textContent = picked.label;
-      countText.textContent = `引いた回数：${count}回`;
-      document.body.style.backgroundColor = picked.bgColor;
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
+</html>
